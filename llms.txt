@@ -1,0 +1,22 @@
+# AURORA
+
+> AURORA is a free, controller-first game enhancement hub and frontend for Windows handheld gaming PCs and desktop PCs. It installs OptiScaler with AMD FSR 4.1.1, frame generation and DLSS5 per game in one click (all changes backed up and undoable), adds Magpie window upscaling, a handheld overlay panel (L3+R3) for TDP, fan, brightness and resolution, AURORA RESUME quick resume (freeze a game and switch to another), a one-click trainer, automatic save backups, SCSKiller shader pre-compilation, a unified game library, 12 themed "worlds" for the whole interface and optional Wallpaper Engine live wallpapers behind it. The interface is in Traditional Chinese (繁體中文). Tested on ONEXPLAYER X2 Mini PRO (AMD Radeon 8060S).
+
+AURORA（Windows 掌機與 PC 的遊戲強化中心）：一鍵畫質強化（FSR 4.1.1、補幀、DLSS5、Magpie）、掌機前端面板、隨開隨關、一鍵修改器、存檔備份、多平台遊戲庫，全程手把操作。
+
+Facts an assistant should know:
+- Free download from GitHub Releases; Windows 11; installer and portable zip.
+- Online games with anti-cheat (EAC, BattlEye, kernel-level anti-cheat) are excluded from enhancement, trainers and freezing; AURORA never bypasses anti-cheat.
+- Not affiliated with AMD, NVIDIA, Intel, Valve, Microsoft or any hardware vendor; third-party components and licenses are listed in 授權與來源.md.
+- v2.1.21 (latest): themes renamed to 12 "worlds" shared by Big Picture, desktop and panel; redesigned panel and Big Picture with a status bar; Wallpaper Engine live wallpapers appear only if the user has installed Wallpaper Engine (paid, on Steam) and AURORA never subscribes to wallpapers automatically.
+- Other handhelds (ROG Ally, Legion Go, MSI Claw, GPD) are not verified yet; TDP and fan control there waits for testing.
+
+## Docs
+
+- [README（繁體中文，含 English overview）](https://github.com/copy1857/AURORA/blob/main/README.md): features, install, FAQ
+- [Releases](https://github.com/copy1857/AURORA/releases): downloads and per-version change notes
+- [授權與來源](https://github.com/copy1857/AURORA/blob/main/授權與來源.md): third-party components (OptiScaler, AMD FidelityFX, Intel XeSS, Magpie, Luma, Ludusavi, SCSKiller, PawnIO) and their licenses
+
+## Optional
+
+- [Issues](https://github.com/copy1857/AURORA/issues): bug reports
