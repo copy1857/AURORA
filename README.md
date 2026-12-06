@@ -23,6 +23,7 @@
 **AURORA** is a free game enhancement hub and controller-first frontend for **Windows handheld gaming PCs** (and desktop PCs). The interface is in Traditional Chinese.
 
 - **One-click upscaling and frame generation**: installs and removes [OptiScaler](https://github.com/optiscaler/OptiScaler) per game, with **AMD FSR 4.1.1**, DLSS-to-FSR and XeSS frame generation, plus **Magpie** window upscaling for games without upscaler support. Every change is backed up and can be undone.
+- **MFG SUPER MOTION frame generation** (v2.1.22: engine 1.1.3): capture-based frame generation that works with any game, switched on from the panel; AURORA downloads the engine from its official GitHub release on request (it is not bundled), checks the published SHA-256, and updates an installed 1.1.1 automatically.
 - **Handheld frontend panel (L3+R3)**: a GPU-drawn overlay to change TDP, fan, brightness, resolution and refresh rate, switch games and shut down with a controller only; on the tested device it takes over from the vendor's control software.
 - **AURORA RESUME (quick resume)**: freezes the current game in place when you start another one, so you can switch between several games, and keeps them through a shutdown via hibernation.
 - **Themes and live wallpapers** (v2.1.21): 12 themed "worlds" shared by Big Picture, the desktop app and the panel (button glyphs, press effects and sounds follow the theme), Windows Acrylic/Mica materials, and Wallpaper Engine wallpapers shown behind the interface when Wallpaper Engine is installed.
@@ -105,7 +106,7 @@ AURORA 把 Windows 掌機（和一般 PC）上「玩遊戲前要自己動手的�
 
 ## 功能總覽
 
-標「v2.1.21」的是這一版新增或改進的項目。
+標「v2.1.22」「v2.1.21」的是最近兩版新增或改進的項目。
 
 ### 一鍵強化：FSR 4.1.1、補幀、DLSS5、Magpie
 
@@ -125,6 +126,14 @@ AURORA 把 Windows 掌機（和一般 PC）上「玩遊戲前要自己動手的�
 - 倍數用拉條選：XeFG 2～30 倍、Arturs 2／3／6 倍、Nukem 2 倍、NeuralHub 2～4 倍。
 - 選 10 倍以上會提醒。8060S 在巫師 3 實測，8 倍以內手感較好。
 - XeFG 需要的無邊框會自動設好。
+
+**MFG SUPER MOTION 補幀（v2.1.22：引擎 1.1.3）**
+- NODIX-TECH 的擷取式補幀：抓遊戲畫面補出中間幀，哪款遊戲都能用（包括不支援 FSR／DLSS 的）；延遲比上面的補幀高一些。
+- 在前端面板的遊戲選項裡「MFG 補幀」：第一次按 Ⓐ 從官方 GitHub 下載（約 134 MB），核對官方公布的 SHA-256 才裝；引擎授權不允許隨包散布，所以不在 AURORA 的安裝包裡。
+- 可選倍率（×2～×4 或自動，只補到螢幕更新率）、生成方式（SMFG、SMFG AI、XeSS；有 RTX 才列 DLSS MFG）、擷取方式（自動：DXGI 抓不到改 WGC）、平均節奏、超順暢、VRR、HDR；「一鍵最佳設定」依這台的顯示卡與螢幕帶好。
+- 可以讓指定的遊戲「進遊戲自動開補幀」；遊戲被 AURORA RESUME 凍結時跟著停、解凍後自動再開。
+- v2.1.22 換成 1.1.3：畫格節奏更平順、負擔更低，關掉 VRR 時鎖幀掉幀也修好了。裝過 1.1.1 的會在打開前端時自動下載換新、設定沿用，換好前照用舊版。官方 App 的 F1 快速選單、升頻效能模式、主機串流 AURORA 沒有接。
+- 實測（8060S、但丁神曲）：遊戲 30 FPS 補到約 119 FPS，1.1.1 與 1.1.3 相同、沒有錯誤。
 
 **DLSS5（社群版神經渲染）**
 - 偵測你下載的 Daniel 官方安裝程式，再自動找電腦裡的 `nvngx_dlssnr.dll`，裝好並匯入。
