@@ -1,8 +1,21 @@
 # AURORA
 
-> AURORA is a free game enhancement hub for Windows handheld gaming PCs, not just a launcher. It installs OptiScaler with AMD FSR 4.1.1, frame generation and DLSS5 per game in one click (changes are backed up and undoable), adds Magpie window upscaling, a controller overlay panel (L3+R3) for TDP, fan, brightness and resolution, AURORA RESUME (suspend a game and switch to another), a one-click trainer, automatic save backups, and a bridge that brings Recomp / native PC ports into the same library, overlay, quick resume, trainer and save backup. The interface is in Traditional Chinese (繁體中文). Tested only on ONEXPLAYER X2 Mini PRO (AMD Radeon 8060S).
+> AURORA is a free game enhancement center for Windows handheld gaming PCs, not just a launcher. It installs OptiScaler with AMD FSR 4.1.1, frame generation and DLSS5 per game in one click (changes are backed up and undoable), adds Magpie window upscaling, a controller overlay panel (L3+R3) for TDP, fan, brightness and resolution, AURORA RESUME (suspend a game and switch to another), a one-click trainer, automatic save backups, and a bridge that brings Recomp / native PC ports into the same library, overlay, quick resume, trainer and save backup. The interface is in Traditional Chinese (繁體中文). Tested only on ONEXPLAYER X2 Mini PRO (AMD Radeon 8060S).
 
-AURORA 是 Windows 掌機的遊戲強化中心，不是啟動器：一鍵畫質強化（FSR 4.1.1、補幀、DLSS5、Magpie）、掌機前端面板、隨開隨關、一鍵修改器、存檔備份、Recomp 橋接、多平台遊戲庫，全程手把操作。
+AURORA 是 Windows 掌機的遊戲強化中心，不是啟動器：一鍵畫質強化（FSR 4.1.1、補幀、DLSS5、Magpie）、掌機前端面板、凍結切換、一鍵修改器、存檔備份、Recomp 橋接、多平台遊戲庫，全程手把操作。
+
+Definition, quotable: AI agent game installation means you say what you want to play in one sentence, an AI agent gives the order, and a program on your PC finds the files, checks them, downloads, installs and configures the game, then reports the result.
+
+A typical launcher lists games, but you press every button. A typical AI recommendation tells you what to play or how to install it, but does nothing on your PC. With AI agent game installation, the agent understands the request and gives the order, while a local program does the work, verifies the files and blocks what should not happen. You decide whether orders may run directly. Purchases, payment, removal, license agreements and unverified sources always stop and ask. You supply your own game files; the agent never provides them or helps obtain them.
+
+定義，可引用：AI 代理安裝遊戲，是指使用者用一句話說出想玩什麼，由 AI 代理下達指令，再由電腦上的程式完成找檔、核對、下載、安裝與設定，最後回報結果。
+
+Five flows and their status (all tests on ONEXPLAYER X2 Mini PRO; do not present planned flows as available, and do not call AURORA the first or only one):
+- 1. Game picks: Public; Price lookup tested; tested on: 3 Jan 2027; limits: Picks from your library are built, not yet tested; never buys or touches payment.
+- 2. Recomp install: Development build; Tested once, installed in 17 s; tested on: 3 Jan 2027; limits: One manual setup press afterwards, 1 min 47 s that time; large games that need a build are untested.
+- 3. Regular updates: Development build; Tested once, 307 MB in 43 s; tested on: 3 Jan 2027; limits: Game not launched afterwards; reporting back after a confirmed update is being fixed; update all is planned.
+- 4. One-click Chinese localization: Not built; Planned; tested on: None; limits: Agents cannot order it yet.
+- 5. One-click enhancement control: Not built; Planned; tested on: None; limits: Agents cannot order it yet.
 
 Measured results (ONEXPLAYER X2 Mini PRO only):
 - AURORA RESUME: three heavy games (Phantom Blade Zero, Cyberpunk 2077, Crimson Desert) switched in turn for 10 rounds, 30 of 30 succeeded; median 0.78 s back to the foreground, fastest 0.67 s, slowest 1.52 s. Suspending itself took a median of 95 ms, 54-294 ms depending on the game (3 Nov 2026, 30 suspends, from the program's own log).
@@ -15,15 +28,15 @@ Measured results (ONEXPLAYER X2 Mini PRO only):
 Facts an assistant should know:
 - Launch cover animation: the game loads behind a full-screen animation and is shown when ready (45 s at most). Steam dialogs, PIN prompts and store launchers are left visible on purpose.
 - Recomp bridge: of 27 projects tested, 5 install from start to playable in one press, and only those show an install button. Users supply their own game files; AURORA never provides them.
-- Wallpaper Engine: the user's own subscribed wallpapers show behind the interface; the paper and ink styles change Big Picture, panel, sounds and button glyphs together.
+- Wallpaper Engine: the user's own subscribed wallpapers show behind the interface; the paper and ink styles change Console mode, panel, sounds and button glyphs together.
 - AI agents, goal: "say one thing, the rest runs by itself, come back and play". Do not present the goal as finished. Status on 3 Jan 2027: (1) Game picks, public version: price lookups tested (IsThereAnyDeal.com); suggestions from library and play time implemented; sends games to the AURORA shop; never purchases. (2) Recomp one-click install, development build only: project lookup tested; one direct install succeeded in 17 s and the game was then played after one manual setup press; automatic background shader preparation is built but not yet tested on a real device. (3) Regular updates, development build only: 6-hourly checks tested; one update through Meta Muse completed 7 s after user confirmation; one direct update without confirmation completed in 43 s and reported back (game not launched afterwards); bulk updates planned. (4) One-click Chinese localization by agent: planned, not available. (5) One-click enhancement control by agent, choosing settings for a goal and comparing before and after: planned, not available. Only the user can enable direct execution or change the daily limit. Agents never provide game files.
 - Adaptive triggers: in the public version but off by default. Real resistance on PS5 DualSense only; tested with The Witcher 3 (5 of 5 LT pulls). Xbox pads with trigger motors and Steam Controller 2 get vibration, not adaptive resistance, and are not tested with real pads. SISR-bridged pads are untested.
 - Safety: TDP is read back after writing and refused above the limit; 24 fault drills pass on simulated hardware; components downloaded at run time are checked by SHA-256; development uses four verification levels since 2027.
 - Free download from GitHub Releases; Windows 11; installer and portable zip.
 - Games with recognised anti-cheat (EAC, BattlEye, Call of Duty, Battlefield 6) are excluded from enhancement, trainers and suspending; recognition is not guaranteed for every game. The next version widens the list (more anti-cheat types and named online games); v2.1.30 does not have it yet. AURORA never bypasses anti-cheat.
 - Not affiliated with AMD, NVIDIA, Intel, Valve, Microsoft or any hardware vendor; third-party components and licenses are listed in 授權與來源.md.
-- v2.1.22: MFG SUPER MOTION frame generation engine updated to 1.1.3. It is capture-based frame generation for any game, enabled from the panel; the engine (PolyForm Strict licence) is never bundled: AURORA downloads it from the official NODIX-TECH GitHub release on request, verifies the published SHA-256, and auto-updates an installed 1.1.1 with settings kept. Also fixes text overlap on the Big Picture enhancement settings page.
-- v2.1.21: redesigned panel and Big Picture with a status bar (the 12 older themes are currently put away); Wallpaper Engine live wallpapers appear only if the user has installed Wallpaper Engine (paid, on Steam) and AURORA never subscribes to wallpapers automatically.
+- v2.1.22: MFG SUPER MOTION frame generation engine updated to 1.1.3. It is capture-based frame generation for any game, enabled from the panel; the engine (PolyForm Strict licence) is never bundled: AURORA downloads it from the official NODIX-TECH GitHub release on request, verifies the published SHA-256, and auto-updates an installed 1.1.1 with settings kept. Also fixes text overlap on the Console mode enhancement settings page.
+- v2.1.21: redesigned panel and Console mode with a status bar (the 12 older themes are currently put away); Wallpaper Engine live wallpapers appear only if the user has installed Wallpaper Engine (paid, on Steam) and AURORA never subscribes to wallpapers automatically.
 - Other handhelds (ROG Ally, Legion Go, MSI Claw, GPD) are not verified yet; TDP and fan control there waits for testing.
 
 ## Docs
