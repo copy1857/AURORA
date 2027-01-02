@@ -1,5 +1,7 @@
 <p align="center"><img src="images/banner.png" alt="AURORA：Windows 掌機與 PC 的遊戲強化中心" width="100%"></p>
 
+<p align="center"><b>繁體中文</b> | <a href="README.en.md">English</a></p>
+
 <p align="center">
 <b>Windows 掌機的遊戲強化中心，不是啟動器。</b><br>
 啟動器幫你把遊戲打開；AURORA 讓遊戲變得更好玩：畫質、補幀、凍結切換、修改器、存檔，一支手把做完。
@@ -28,17 +30,18 @@
 | 換一款玩 | 存檔、關掉、再開 | 凍結在原地，實測中位數 0.78 秒切回 |
 | 移植版與 Recomp | 當成一個捷徑 | 接進同一套遊戲庫、前端、RESUME、修改器與存檔備份 |
 | 修改器、存檔 | 另外找工具 | 內建開關，開遊戲前後自動備份 |
+| 找遊戲、裝遊戲、更新 | 自己查價、自己找檔、自己一款一款更新 | 跟 AI 代理說一句。推薦與查價現在能用；Recomp 安裝與更新在開發版各成功過一次 |
 | 功耗與風扇 | 另外開原廠軟體 | 遊戲中叫出前端直接調，寫入後讀回確認（目前只在實測機開放） |
 
 <details>
 <summary><b>English overview</b></summary>
 
-**AURORA is a game enhancement hub for Windows handhelds, not just a launcher.** A launcher opens your game; AURORA improves how it looks and runs, lets you freeze it and switch to another, and keeps your saves backed up, all from a controller. The interface is in Traditional Chinese.
+**AURORA is a game enhancement hub for Windows handhelds, not just a launcher.** A launcher opens your game; AURORA improves how it looks and runs, lets you suspend it and switch to another, and keeps your saves backed up, all from a controller. The interface is in Traditional Chinese.
 
 Measured on the one device it is tested on, **ONEXPLAYER X2 Mini PRO**:
 
-- **AURORA RESUME**: three heavy games switched in turn for 10 rounds, **30 of 30 switches succeeded**; median **0.78 s** back to the foreground, slowest 1.52 s; freezing itself took a median of 95 ms (54-294 ms depending on the game; 3 Nov 2026, 30 freezes, read from the program's own log).
-- **Online game kept connected while frozen**: Diablo II: Resurrected, 30 minutes frozen, 276 automatic "breaths", no disconnect.
+- **AURORA RESUME**: three heavy games switched in turn for 10 rounds, **30 of 30 switches succeeded**; median **0.78 s** back to the foreground, slowest 1.52 s; suspending itself took a median of 95 ms (54-294 ms depending on the game; 3 Nov 2026, 30 suspends, read from the program's own log).
+- **Online game kept connected while suspended**: Diablo II: Resurrected, 30 minutes suspended, 276 automatic "breaths", no disconnect.
 - **Launch cover animation**: the game loads behind a full-screen animation and is shown once it is ready. Steam dialogs, PIN prompts and store launchers are deliberately left visible.
 - **Recomp bridge**: native PC ports are brought into the same library, overlay, quick resume, trainer and save backup. Of 27 projects tested, 5 currently install from start to playable in one press; only those show the install button.
 - **Performance target**: sub-millisecond AURORA processing per input, reported as median / 95% / slowest. **Not reached yet**: the measured median is about 2 ms.
@@ -49,11 +52,12 @@ Features:
 - **One-click upscaling and frame generation**: installs and removes [OptiScaler](https://github.com/optiscaler/OptiScaler) per game, with **AMD FSR 4.1.1**, DLSS-to-FSR and XeSS frame generation, plus **Magpie** window upscaling for games without upscaler support. Every change is backed up and can be undone.
 - **MFG SUPER MOTION frame generation** (v2.1.22: engine 1.1.3): capture-based frame generation that works with any game, switched on from the panel; AURORA downloads the engine from its official GitHub release on request (it is not bundled), checks the published SHA-256, and updates an installed 1.1.1 automatically.
 - **Handheld frontend panel (L3+R3)**: a GPU-drawn overlay to change TDP, fan, brightness, resolution and refresh rate, switch games and shut down with a controller only; on the tested device it takes over from the vendor's control software.
-- **AURORA RESUME (quick resume)**: freezes the current game in place when you start another one, so you can switch between several games, and keeps them through a shutdown via hibernation.
+- **AURORA RESUME (quick resume)**: suspends the current game in place when you start another one, so you can switch between several games, and keeps them through a shutdown via hibernation.
 - **Themes and live wallpapers**: two styles (paper and ink) shared by Big Picture, the panel, sounds and button glyphs, with your own Wallpaper Engine wallpapers shown behind the interface when Wallpaper Engine is installed.
+- **AI agents: say one thing, let the rest run, come back and play.** That is the goal; here is where it stands. *Game picks (public version)*: your own assistant (Claude, Meta Muse, ChatGPT) looks up prices, discounts and historical lows from IsThereAnyDeal.com (tested 3 Jan 2027) and can send a game to the AURORA shop. It never buys or touches payment. *Recomp install (development build only)*: project lookup is tested; one direct install succeeded in 17 s and the game was played after one manual setup press (3 Jan 2027); making that press unnecessary is in progress. *Regular updates (development build only)*: update checks every 6 hours are tested, one update through Meta Muse finished 7 s after confirmation, one direct update with no confirmation finished in 43 s and reported back (3 Jan 2027, game not launched afterwards), and bulk updates are planned. Only you can enable direct execution or change the daily limit, and you supply your own game files.
 - **Adaptive triggers** (off by default): on a PS5 DualSense, AURORA passes the game's own trigger effects through, including over Bluetooth, or adds its own feel when a game has none. Tested with one game so far: The Witcher 3, 5 of 5 LT pulls had resistance. Xbox pads with trigger motors and Steam Controller 2 get short vibration instead, which is not adaptive resistance and has only been tested automatically. Pads bridged through SISR are untested.
 - **One-click trainer**, **automatic save backups** (Ludusavi), **SCSKiller shader pre-compilation**, a unified game library (Steam, Xbox, Epic, GOG, EA, Ubisoft, Battle.net, Rockstar, PC ports), download acceleration and a diagnostics report.
-- Games with recognised anti-cheat are excluded from enhancement, trainers, freezing and Magpie; AURORA never bypasses anti-cheat. The public v2.1.30 recognises EasyAntiCheat, BattlEye, Call of Duty and Battlefield 6; EA anti-cheat, XIGNCODE and GameGuard block enhancement and Magpie but not yet freezing. The next version adds more anti-cheat types and a name list of online games.
+- Games with recognised anti-cheat are excluded from enhancement, trainers, suspending and Magpie; AURORA never bypasses anti-cheat. The public v2.1.30 recognises EasyAntiCheat, BattlEye, Call of Duty and Battlefield 6; EA anti-cheat, XIGNCODE and GameGuard block enhancement and Magpie but not yet suspending. The next version adds more anti-cheat types and a name list of online games.
 - Core and UI written in **Rust** (egui), with Python glue.
 
 Tested only on **ONEXPLAYER X2 Mini PRO (AMD Ryzen AI Max, Radeon 8060S)**; other handhelds such as ROG Ally, Legion Go, MSI Claw or GPD have not been verified. Not affiliated with AMD, NVIDIA, Intel, Valve, Microsoft or any hardware vendor.
@@ -80,6 +84,7 @@ Tested only on **ONEXPLAYER X2 Mini PRO (AMD Ryzen AI Max, Radeon 8060S)**; othe
   - [手把](#手把)
   - [遊戲庫與移植版](#遊戲庫與移植版)
   - [Recomp 橋接](#recomp-橋接)
+  - [AI 代理](#ai-代理)
   - [一鍵修改器](#一鍵修改器)
   - [存檔備份](#存檔備份)
   - [下載加速與自動更新](#下載加速與自動更新)
@@ -421,6 +426,55 @@ Recomp 是把主機遊戲重新編譯成 PC 原生程式的專案。AURORA 不�
 - 遊戲檔用你自己擁有的，電腦裡已經有的會先找來用，不用每個專案重新指定。AURORA 不提供、也不協助取得遊戲檔。
 - **目前的範圍**：實測 27 個專案，5 個能從頭一鍵裝到能玩，只有這些會出現安裝鈕；其他專案要照它自己的步驟安裝，AURORA 會認出裝好的那份。
 
+### AI 代理
+
+> **說一句話，剩下的自己跑完。回去就能玩。**
+
+這是 AI 代理三條鏈要做到的樣子。**現在第一條能用，第二、三條在開發版各成功過一次**，下面每一步都標了做到哪裡。
+
+把你自己的 AI 代理（Claude、Meta Muse、ChatGPT）接上 AURORA 就能用說的。接法在大圖「選單 › AI 代理」，三步完成。
+
+標示：**已實測**＝真機做過；**已做、未實測**＝程式和自動測試有，真機還沒確認；**修復中**＝真機試過沒成功；**規劃中**＝還沒做。
+
+**一、遊戲推薦**（公開版已開放）
+
+| 步驟 | 完成度 |
+|---|---|
+| 說喜歡什麼，依收藏庫、遊玩時數、類型推薦還沒有的 | 已做、未實測。遊戲庫同步已實測 |
+| 查現價、折扣、歷史最低價 | **已實測**，2027-01-03。來源 [IsThereAnyDeal.com](https://isthereanydeal.com)，以查詢當下為準 |
+| 不推已擁有的；親友共享另外標「不是你買的」 | 已做、未實測，自動測試通過 |
+| 送到 AURORA 商城，附上理由，按一下開購買頁 | 2026-12-14 真機用過；改成一打開就收到之後，還沒再實測 |
+
+**不代購、不加購物車、不碰付款**，付款由你自己確認。
+
+**二、Recomp 一鍵安裝**（只在開發版，公開版還沒開放）
+
+| 步驟 | 完成度 |
+|---|---|
+| 查專案：可玩程度、玩家回報數、已知問題、大小 | **已實測**，2027-01-03。大小不是每個專案都有 |
+| AURORA 掃描本機，對應可以裝的專案 | 已做，對應還不夠準 |
+| AI 代理告訴你原版檔對到了沒 | 規劃中 |
+| 選定後直接安裝：找檔、對版本、下載、建置、設定 | **已實測一次**，2027-01-03：Meta Muse 下達，17 秒裝好，沒有按確認。那一款不用建置；要建置的大型遊戲還沒測過 |
+| 背景準備著色器：沒在玩、插電時，靜音不跳畫面，做完自動關 | 正在做。現在要自己按一次「一鍵設定」，那次花了 1 分 47 秒 |
+| 回去直接玩 | 2027-01-03 真的玩到了，中間按了一次；完全不用按還沒做到 |
+
+**三、定期更新**（只在開發版，公開版還沒開放）
+
+| 步驟 | 完成度 |
+|---|---|
+| AURORA 每 6 小時檢查已安裝專案的新版 | **已實測** |
+| 請 AI 代理更新一款 | **已實測一次**，2027-01-03：Meta Muse 提出，在 AURORA 按確認後 7 秒完成。沒有開遊戲確認 |
+| 不用按確認，直接更新 | **已實測一次**，2027-01-03：Meta Muse 下達，43 秒更新完 307 MB，全程沒有按確認。沒有開遊戲確認 |
+| 做完回報給 AI 代理 | 直接更新時**已實測一次**；在 AURORA 按確認的那種**修復中** |
+| AI 代理定期回報、一次全部更新、失敗的不擋其他款 | 規劃中 |
+
+**由你控制的**
+- 「允許直接執行」和每日額度只有你能在 AURORA 裡改，AI 代理不能自己打開或提高。
+- 移除、購買、付款、同意授權、換頻道、未驗證的來源、原版檔有好幾份，一律停下來等你決定。
+- 原版檔用你自己擁有的。AURORA 和 AI 代理都不提供、也不協助取得。
+- 讀遊戲庫預設關閉。打開後，遊戲名稱、平台、時數、類型會傳到 AURORA 的轉發站，不傳路徑、帳號、存檔；關掉就刪除。
+- 連接網址裡有你的鑰匙，請當密碼保管。
+
 ### 一鍵修改器
 
 <img align="right" width="260" src="images/panel-trainer.png" alt="修改器頁">
@@ -503,6 +557,7 @@ Recomp 是把主機遊戲重新編譯成 PC 原生程式的專案。AURORA 不�
 | 項目 | 狀態 |
 |---|---|
 | 一鍵中文化（跨引擎原生中文化、本機翻譯環境自動安裝、術語庫） | 開發版測試中，正式版不顯示 |
+| AI 代理的 Recomp 一鍵安裝與定期更新 | 開發版測試中，公開版是灰底不能按。逐步完成度見[AI 代理](#ai-代理) |
 | WebDAV 雲端存檔同步 | 下一版（實際上傳與換機驗證完才開放） |
 | 桌機與獨顯筆電的 AURORA RESUME | 下一版（獨顯記憶體的規則還在量測） |
 | 自動視窗化＋Magpie（被改成視窗的遊戲都用 Magpie 放大） | 下一版 |
