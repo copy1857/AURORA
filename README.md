@@ -37,7 +37,7 @@
 
 Measured on the one device it is tested on, **ONEXPLAYER X2 Mini PRO**:
 
-- **AURORA RESUME**: three heavy games switched in turn for 10 rounds, **30 of 30 switches succeeded**; median **0.78 s** back to the foreground, slowest 1.52 s; freezing took about 31-70 ms.
+- **AURORA RESUME**: three heavy games switched in turn for 10 rounds, **30 of 30 switches succeeded**; median **0.78 s** back to the foreground, slowest 1.52 s; freezing itself took a median of 95 ms (54-294 ms depending on the game; 3 Nov 2026, 30 freezes, read from the program's own log).
 - **Online game kept connected while frozen**: Diablo II: Resurrected, 30 minutes frozen, 276 automatic "breaths", no disconnect.
 - **Launch cover animation**: the game loads behind a full-screen animation and is shown once it is ready. Steam dialogs, PIN prompts and store launchers are deliberately left visible.
 - **Recomp bridge**: native PC ports are brought into the same library, overlay, quick resume, trainer and save backup. Of 27 projects tested, 5 currently install from start to playable in one press; only those show the install button.
@@ -51,8 +51,9 @@ Features:
 - **Handheld frontend panel (L3+R3)**: a GPU-drawn overlay to change TDP, fan, brightness, resolution and refresh rate, switch games and shut down with a controller only; on the tested device it takes over from the vendor's control software.
 - **AURORA RESUME (quick resume)**: freezes the current game in place when you start another one, so you can switch between several games, and keeps them through a shutdown via hibernation.
 - **Themes and live wallpapers**: two styles (paper and ink) shared by Big Picture, the panel, sounds and button glyphs, with your own Wallpaper Engine wallpapers shown behind the interface when Wallpaper Engine is installed.
+- **Adaptive triggers** (off by default): on a PS5 DualSense, AURORA passes the game's own trigger effects through, including over Bluetooth, or adds its own feel when a game has none. Tested with one game so far: The Witcher 3, 5 of 5 LT pulls had resistance. Xbox pads with trigger motors and Steam Controller 2 get short vibration instead, which is not adaptive resistance and has only been tested automatically. Pads bridged through SISR are untested.
 - **One-click trainer**, **automatic save backups** (Ludusavi), **SCSKiller shader pre-compilation**, a unified game library (Steam, Xbox, Epic, GOG, EA, Ubisoft, Battle.net, Rockstar, PC ports), download acceleration and a diagnostics report.
-- Games with recognised anti-cheat are excluded from enhancement, trainers and freezing; AURORA never bypasses anti-cheat.
+- Games with recognised anti-cheat are excluded from enhancement, trainers, freezing and Magpie; AURORA never bypasses anti-cheat. The public v2.1.30 recognises EasyAntiCheat, BattlEye, Call of Duty and Battlefield 6; EA anti-cheat, XIGNCODE and GameGuard block enhancement and Magpie but not yet freezing. The next version adds more anti-cheat types and a name list of online games.
 - Core and UI written in **Rust** (egui), with Python glue.
 
 Tested only on **ONEXPLAYER X2 Mini PRO (AMD Ryzen AI Max, Radeon 8060S)**; other handhelds such as ROG Ally, Legion Go, MSI Claw or GPD have not been verified. Not affiliated with AMD, NVIDIA, Intel, Valve, Microsoft or any hardware vendor.
@@ -140,9 +141,15 @@ AURORA 是**遊戲強化中心**，啟動遊戲只是其中一步。它把 Windo
 |---|---|---|
 | 三款重遊戲交叉切換 | **10 輪 30／30 成功** | 影之刃 零、電馭叛客 2077、赤血沙漠同時開著輪流切，2026-11-03 |
 | 切回到前景 | 中位數 **0.78 秒**，最快 0.67、最慢 1.52 | 同一次測試 |
-| 凍結本身 | 約 31～70 毫秒 | 依遊戲不同，也量過更久的 |
-| 線上遊戲凍著不斷線 | D2R 凍 **30 分鐘**，自動呼吸 **276 次**，沒斷線 | 2026-11-15 |
-| 冷開機掃描遊戲庫 | 26.2 秒降到 5.7 秒 | 71 款 |
+| 凍結本身 | 中位數 **95 毫秒**，最快 54、最慢 294 | 同一次測試的 30 次，從程式自己的紀錄讀出。影之刃 零 54～98、電馭叛客 2077 68～110、赤血沙漠 161～294。不含之後騰出記憶體的 79～244 毫秒 |
+| 線上遊戲凍著不斷線 | D2R 凍 **30 分鐘**，自動呼吸 **276 次**，沒斷線 | 2026-11-16 凌晨，線上私人房，站著不動，只測這一款 |
+| 冷開機掃描遊戲庫 | 26.2 秒降到 5.7 秒 | 71 款，2026-11-07，改之前與改之後各量一次 |
+| 保留的更新率，重開機後還在 | 2 次重開機都維持 **120 Hz** | 1920×1200。2026-12-27 與 12-31 開機後 22～25 秒讀到的值 |
+
+**程式已經有，但還沒有實機紀錄的**
+- 可提交記憶體低於 6 GB 時，自動關掉最久沒玩的那款：2026-11-03 到 2027-01-03 的紀錄裡，一次都沒有發生過。
+- 存檔被平台雲端換成較舊版本時，發現並鎖住備份：只在沙箱用假存檔測過。
+- 換解析度後 15 秒沒按「保留」就換回：只有自動測試。
 
 **效能標準：以亞毫秒為目標，現在還沒達到**
 - 目標是按鍵後 AURORA 自己的處理時間在 1 毫秒內，不含螢幕更新與遊戲本身。
@@ -287,7 +294,7 @@ AURORA 是**遊戲強化中心**，啟動遊戲只是其中一步。它把 Windo
 - 開別款時，目前這款凍結在原地。從面板遊戲頁的 AURORA RESUME 卡片（凍結那一刻的截圖）切回，畫面準備好才收起卡片。
 - 實測數字：
   - 三款重遊戲（影之刃 零、電馭叛客 2077、赤血沙漠）交叉切換 10 輪，**30／30 成功**，回到前景的中位數 **0.78 秒**。
-  - 凍結本身約 31～70 ms。
+  - 凍結本身中位數 95 ms，三款實測 54～294 ms。
 
 **螢幕關掉也會凍結**
 - 螢幕關掉（包含閒置關螢幕）或待命時，凍結最後在前景的遊戲。
@@ -364,6 +371,29 @@ AURORA 是**遊戲強化中心**，啟動遊戲只是其中一步。它把 Windo
 - **按鍵圖跟著手把換**：SC2／Xbox／PS 各有自己的按鍵圖。
 - **優先用你自己的 Steam 鍵位**：有自訂鍵位的遊戲照你的設定。
 - **手把測試頁**：列出每顆鍵、扳機、搖桿的讀值，方便排查。
+
+**自適應扳機（扳機手感）**
+
+預設關閉，在大圖「選單 → 聲音與震動 → 扳機手感」打開，強度 1～10 可調，也可以單獨關掉某一款。
+
+- **遊戲本來就支援 PS5 手把**：AURORA 讓遊戲看到一支插線的 PS5 手把，把遊戲送出的扳機效果傳給真手把，藍牙也適用。
+- **遊戲不支援**：AURORA 依你扣扳機的方式補上手感。辨認可能認錯，認錯時可以單獨關掉那一款。
+- **判斷不出來**：遊戲照舊用原本的手把，AURORA 只另外送扳機效果，不換掉手把。
+- **不碰的**：決勝時刻、戰地風雲 6、認得出反作弊的遊戲。
+- 離開遊戲、斷線或 AURORA 當掉時，會把扳機放鬆。
+
+| 手把 | 做得到什麼 | 實測 |
+|---|---|---|
+| PS5 DualSense | 扳機真的有阻力 | 有，見下表 |
+| Xbox（扳機有馬達的）、Steam Controller 2 | 短促震動，**不是**自適應扳機 | 只有自動測試，沒有用真手把玩過 |
+| Xbox Nano | 沒有馬達，不支援 | 無 |
+| 經過 SISR 橋接的手把 | 沒有測過，不保證 | 無 |
+
+| 實測遊戲 | 手把 | 結果 |
+|---|---|---|
+| 巫師 3 | PS5 DualSense | 2026-12-28，按 LT 5 次，5 次都有阻力 |
+
+其他遊戲還沒有完整的實測紀錄，所以不列。
 
 ### 遊戲庫與移植版
 
@@ -449,7 +479,10 @@ Recomp 是把主機遊戲重新編譯成 PC 原生程式的專案。AURORA 不�
 
 ### 安全防護
 
-- **認得出的反作弊遊戲不碰**：EasyAntiCheat／BattlEye 遊戲不提供一鍵強化與修改器，不凍結、不開 Magpie，絕不繞過反作弊。
+- **認得出的反作弊遊戲不碰**：不提供一鍵強化與修改器，不凍結、不開 Magpie，絕不繞過反作弊。
+  - **目前公開的 v2.1.30**：認 EasyAntiCheat、BattlEye，以及下面的決勝時刻與戰地風雲 6。EA 反作弊、XIGNCODE、GameGuard 只擋強化與 Magpie，凍結還沒擋。
+  - **下一版起**：再認得 Anti-Cheat Expert、HoYoverse、PunkBuster、EQU8 等，往遊戲資料夾裡多找三層；另外加一份線上遊戲名單，例如 CS2、Dota 2、VALORANT、英雄聯盟、Fortnite、Apex、PUBG、虹彩六號、天命 2、原神、Roblox。
+  - **認不出來的還是有**：改過名字的主程式、沒在名單上的新遊戲、反作弊檔案放在別處的。Battle.net 遊戲除了決勝時刻，其他要先同意免責聲明才能裝強化，沒有整個平台都擋。
 - **決勝時刻、戰地風雲 6 一律不碰**：不凍結、不開修改器、不裝 OptiScaler、不開 Magpie。
 - **有封號風險的遊戲先同意免責**：例如 Battle.net 的線上遊戲。
 - **暫不相容名單**：已知裝了會出問題的遊戲（例如 D2R），不給套用並說明原因。
