@@ -26,6 +26,22 @@
 
 Other tools also offer suspend and resume, FSR 4.1, frame generation and Recomp downloads. AURORA ties them into one controller-driven flow and publishes its measurements.
 
+## What is AI agent game installation?
+
+> AI agent game installation means you say what you want to play in one sentence, an AI agent gives the order, and a program on your PC finds the files, checks them, downloads, installs and configures the game, then reports the result.
+
+A typical launcher lists games, but you press every button. A typical AI recommendation tells you what to play or how to install it, but does nothing on your PC. With AI agent game installation, the agent understands the request and gives the order, while a local program does the work, verifies the files and blocks what should not happen. You decide whether orders may run directly. Purchases, payment, removal, license agreements and unverified sources always stop and ask. You supply your own game files; the agent never provides them or helps obtain them.
+
+AURORA splits this into five flows. All tests ran on the ONEXPLAYER X2 Mini PRO:
+
+| Flow | Available in | Status | Tested on | Limits |
+|---|---|---|---|---|
+| 1. Game picks | Public | Price lookup **tested** | 3 Jan 2027 | Picks from your library are built, not yet tested; never buys or touches payment |
+| 2. Recomp install | Development build | **Tested once**, installed in 17 s | 3 Jan 2027 | One manual setup press afterwards, 1 min 47 s that time; large games that need a build are untested |
+| 3. Regular updates | Development build | **Tested once**, 307 MB in 43 s | 3 Jan 2027 | Game not launched afterwards; reporting back after a confirmed update is **being fixed**; update all is planned |
+| 4. One-click Chinese localization | Not built | Planned | None | Agents cannot order it yet |
+| 5. One-click enhancement control | Not built | Planned | None | Agents cannot order it yet |
+
 ## Measured results
 
 All on the ONEXPLAYER X2 Mini PRO.
@@ -80,6 +96,7 @@ The goal: say one thing, let the rest run, come back and play. Connect your own 
 | Automatic shader preparation | Built for the development build, not yet tested on a real device |
 | Update all, scheduled reports | Planned |
 | **One-click Chinese localization**: find a patch or translate locally, back up, verify, roll back on failure, label the translation quality | Planned |
+| **Retro collection integration**: read your Pegasus collection, launch from AURORA, set up by agent. No emulators or game files are built in | Planned |
 | **One-click enhancement control**: name a goal (smooth, quality, battery or balanced), compare before and after, roll back if worse | Planned |
 
 - It never buys, adds to the cart or touches payment.
