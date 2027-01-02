@@ -77,7 +77,10 @@ The goal: say one thing, let the rest run, come back and play. Connect your own 
 | **Game picks**: prices, discounts, historical lows, suggestions, send to the AURORA shop | **In the public version.** Price lookup tested. Price data from [IsThereAnyDeal.com](https://isthereanydeal.com) |
 | **Recomp install** | Development build only. Tested once: installed 17 s after the order, and the game was played after one manual setup press |
 | **Recomp update** | Development build only. Tested once: updated in 43 s with no confirmation |
-| Automatic shader preparation, update all, scheduled reports | In progress or planned |
+| Automatic shader preparation | Built for the development build, not yet tested on a real device |
+| Update all, scheduled reports | Planned |
+| **One-click Chinese localization**: find a patch or translate locally, back up, verify, roll back on failure, label the translation quality | Planned |
+| **One-click enhancement control**: name a goal (smooth, quality, battery or balanced), compare before and after, roll back if worse | Planned |
 
 - It never buys, adds to the cart or touches payment.
 - Removal, license agreements and unverified sources always stop and ask you.
