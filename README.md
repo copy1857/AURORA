@@ -1,12 +1,14 @@
 <p align="center"><img src="images/banner.png" alt="AURORA：Windows 掌機與 PC 的遊戲強化中心" width="100%"></p>
 
 <p align="center">
-<b>一鍵畫質強化 ‧ 掌機前端面板 ‧ AURORA RESUME 隨開隨關 ‧ 一鍵修改器 ‧ 存檔備份 ‧ 多平台遊戲庫</b><br>
-用手把就能完成全部操作，從開機到切換遊戲都不用碰滑鼠鍵盤。
+<b>Windows 掌機的遊戲強化中心，不是啟動器。</b><br>
+啟動器幫你把遊戲打開；AURORA 讓遊戲變得更好玩：畫質、補幀、凍結切換、修改器、存檔，一支手把做完。
 </p>
 
 <p align="center">
 <a href="https://github.com/copy1857/AURORA/releases/latest"><b>⬇ 下載最新版</b></a> ‧
+<a href="#30-秒看懂">30 秒看懂</a> ‧
+<a href="#實測數據與工程標準">實測數據</a> ‧
 <a href="#安裝與更新">安裝與更新</a> ‧
 <a href="#功能總覽">功能總覽</a> ‧
 <a href="#回報問題">回報問題</a> ‧
@@ -15,20 +17,42 @@
 
 > [!IMPORTANT]
 > AURORA 是個人製作的測試工具，**不是任何廠商的官方產品**。所有實測都在 **ONEXPLAYER X2 Mini PRO（AMD Radeon 8060S）** 上完成，其他機器沒有驗證過。
-> **有反作弊的線上遊戲不提供一鍵強化與修改器**，AURORA 也絕不繞過反作弊。所有對遊戲的改動都會先備份，可以一鍵還原。
+> **認得出反作弊的遊戲不提供一鍵強化、修改器與凍結**，AURORA 也絕不繞過反作弊。辨認靠遊戲資料夾裡的檔案與名單，不保證每一款都認得出來；線上競技遊戲請自己不要開強化。所有對遊戲的改動都會先備份，可以一鍵還原。
+
+## 30 秒看懂
+
+| | 一般啟動器 | AURORA |
+|---|---|---|
+| 主要工作 | 列出遊戲、把它打開 | 打開之前、玩的時候、切走之後都在幫忙 |
+| 畫質與幀數 | 用遊戲自己的設定 | 一鍵裝升頻與補幀，不要了一鍵還原 |
+| 換一款玩 | 存檔、關掉、再開 | 凍結在原地，實測中位數 0.78 秒切回 |
+| 移植版與 Recomp | 當成一個捷徑 | 接進同一套遊戲庫、前端、RESUME、修改器與存檔備份 |
+| 修改器、存檔 | 另外找工具 | 內建開關，開遊戲前後自動備份 |
+| 功耗與風扇 | 另外開原廠軟體 | 遊戲中叫出前端直接調，寫入後讀回確認（目前只在實測機開放） |
 
 <details>
 <summary><b>English overview</b></summary>
 
-**AURORA** is a free game enhancement hub and controller-first frontend for **Windows handheld gaming PCs** (and desktop PCs). The interface is in Traditional Chinese.
+**AURORA is a game enhancement hub for Windows handhelds, not just a launcher.** A launcher opens your game; AURORA improves how it looks and runs, lets you freeze it and switch to another, and keeps your saves backed up, all from a controller. The interface is in Traditional Chinese.
+
+Measured on the one device it is tested on, **ONEXPLAYER X2 Mini PRO**:
+
+- **AURORA RESUME**: three heavy games switched in turn for 10 rounds, **30 of 30 switches succeeded**; median **0.78 s** back to the foreground, slowest 1.52 s; freezing took about 31-70 ms.
+- **Online game kept connected while frozen**: Diablo II: Resurrected, 30 minutes frozen, 276 automatic "breaths", no disconnect.
+- **Launch cover animation**: the game loads behind a full-screen animation and is shown once it is ready. Steam dialogs, PIN prompts and store launchers are deliberately left visible.
+- **Recomp bridge**: native PC ports are brought into the same library, overlay, quick resume, trainer and save backup. Of 27 projects tested, 5 currently install from start to playable in one press; only those show the install button.
+- **Performance target**: sub-millisecond AURORA processing per input, reported as median / 95% / slowest. **Not reached yet**: the measured median is about 2 ms.
+- **Safety**: games with recognised anti-cheat are left alone, but recognition relies on files and a name list and **is not guaranteed for every game**, so please do not enable enhancement in competitive online games; power limits are read back after writing; 24 fault drills run on simulated hardware; downloads are checked by hash.
+
+Features:
 
 - **One-click upscaling and frame generation**: installs and removes [OptiScaler](https://github.com/optiscaler/OptiScaler) per game, with **AMD FSR 4.1.1**, DLSS-to-FSR and XeSS frame generation, plus **Magpie** window upscaling for games without upscaler support. Every change is backed up and can be undone.
 - **MFG SUPER MOTION frame generation** (v2.1.22: engine 1.1.3): capture-based frame generation that works with any game, switched on from the panel; AURORA downloads the engine from its official GitHub release on request (it is not bundled), checks the published SHA-256, and updates an installed 1.1.1 automatically.
 - **Handheld frontend panel (L3+R3)**: a GPU-drawn overlay to change TDP, fan, brightness, resolution and refresh rate, switch games and shut down with a controller only; on the tested device it takes over from the vendor's control software.
 - **AURORA RESUME (quick resume)**: freezes the current game in place when you start another one, so you can switch between several games, and keeps them through a shutdown via hibernation.
-- **Themes and live wallpapers** (v2.1.21): 12 themed "worlds" shared by Big Picture, the desktop app and the panel (button glyphs, press effects and sounds follow the theme), Windows Acrylic/Mica materials, and Wallpaper Engine wallpapers shown behind the interface when Wallpaper Engine is installed.
+- **Themes and live wallpapers**: two styles (paper and ink) shared by Big Picture, the panel, sounds and button glyphs, with your own Wallpaper Engine wallpapers shown behind the interface when Wallpaper Engine is installed.
 - **One-click trainer**, **automatic save backups** (Ludusavi), **SCSKiller shader pre-compilation**, a unified game library (Steam, Xbox, Epic, GOG, EA, Ubisoft, Battle.net, Rockstar, PC ports), download acceleration and a diagnostics report.
-- Online games with anti-cheat are excluded from enhancement and trainers; AURORA never bypasses anti-cheat.
+- Games with recognised anti-cheat are excluded from enhancement, trainers and freezing; AURORA never bypasses anti-cheat.
 - Core and UI written in **Rust** (egui), with Python glue.
 
 Tested only on **ONEXPLAYER X2 Mini PRO (AMD Ryzen AI Max, Radeon 8060S)**; other handhelds such as ROG Ally, Legion Go, MSI Claw or GPD have not been verified. Not affiliated with AMD, NVIDIA, Intel, Valve, Microsoft or any hardware vendor.
@@ -41,16 +65,20 @@ Tested only on **ONEXPLAYER X2 Mini PRO (AMD Ryzen AI Max, Radeon 8060S)**; othe
 
 ## 目錄
 
+- [30 秒看懂](#30-秒看懂)
 - [AURORA 是什麼](#aurora-是什麼)
 - [畫面](#畫面)
+- [實測數據與工程標準](#實測數據與工程標準)
 - [功能總覽](#功能總覽)
   - [一鍵強化：FSR 4.1.1、補幀、DLSS5、Magpie](#一鍵強化fsr-411補幀dlss5magpie)
   - [掌機前端面板（L3＋R3）](#掌機前端面板l3r3)
   - [AURORA RESUME：隨開隨關](#aurora-resume隨開隨關)
   - [大圖模式](#大圖模式)
+  - [開遊戲的覆蓋動畫](#開遊戲的覆蓋動畫)
   - [紙雕與水墨](#紙雕與水墨)
   - [手把](#手把)
   - [遊戲庫與移植版](#遊戲庫與移植版)
+  - [Recomp 橋接](#recomp-橋接)
   - [一鍵修改器](#一鍵修改器)
   - [存檔備份](#存檔備份)
   - [下載加速與自動更新](#下載加速與自動更新)
@@ -76,7 +104,7 @@ AURORA 在拉丁文的原意是**黎明的曙光**，古羅馬神話裡的黎明
 
 ### 它做什麼
 
-AURORA 把 Windows 掌機（和一般 PC）上「玩遊戲前要自己動手的事」集中成一個前端：
+AURORA 是**遊戲強化中心**，啟動遊戲只是其中一步。它把 Windows 掌機和一般 PC 上「要自己動手的事」集中成一個前端：
 
 | 你原本要做的事 | 在 AURORA 裡 |
 |---|---|
@@ -104,9 +132,36 @@ AURORA 把 Windows 掌機（和一般 PC）上「玩遊戲前要自己動手的�
 
 ---
 
+## 實測數據與工程標準
+
+以下都在 **ONEXPLAYER X2 Mini PRO** 上量到，其他機器沒有驗證。
+
+| 項目 | 結果 | 怎麼量的 |
+|---|---|---|
+| 三款重遊戲交叉切換 | **10 輪 30／30 成功** | 影之刃 零、電馭叛客 2077、赤血沙漠同時開著輪流切，2026-11-03 |
+| 切回到前景 | 中位數 **0.78 秒**，最快 0.67、最慢 1.52 | 同一次測試 |
+| 凍結本身 | 約 31～70 毫秒 | 依遊戲不同，也量過更久的 |
+| 線上遊戲凍著不斷線 | D2R 凍 **30 分鐘**，自動呼吸 **276 次**，沒斷線 | 2026-11-15 |
+| 冷開機掃描遊戲庫 | 26.2 秒降到 5.7 秒 | 71 款 |
+
+**效能標準：以亞毫秒為目標，現在還沒達到**
+- 目標是按鍵後 AURORA 自己的處理時間在 1 毫秒內，不含螢幕更新與遊戲本身。
+- 目前實機中位數約 2 毫秒，最慢的幾次仍超過一格畫面。
+- 一律報中位數、95% 和最慢值，不只報平均；沒達標就寫沒達標。
+
+**四層驗證，2027 年起採用**
+1. 沙盒測試，包含斷電、斷線這類不能拿真遊戲試的情況。
+2. 對真實遊戲庫逐份檢查，只讀不改。
+3. 真機動手，開到畫面才算。
+4. 沒參與開發的人從頭走一遍。
+
+前一層沒過，不進下一層。
+
+---
+
 ## 功能總覽
 
-標「v2.1.22」「v2.1.21」的是最近兩版新增或改進的項目。
+標「v2.1.22」「v2.1.21」的是那一版加入或改進的項目。
 
 ### 一鍵強化：FSR 4.1.1、補幀、DLSS5、Magpie
 
@@ -279,11 +334,20 @@ AURORA 把 Windows 掌機（和一般 PC）上「玩遊戲前要自己動手的�
 
 > 桌面版這一版先收起來，重新製作後再回來。原本停在桌面版的，更新後會直接進大圖，你的設定都留著。
 
+### 開遊戲的覆蓋動畫
+
+在大圖按下開始，動畫蓋在最上層，**遊戲在後面載入**，準備好才衝進去，少看到桌面與黑畫面。
+
+- 看讀檔量、處理器、遊戲有沒有出聲音來判斷好了沒，最多等 45 秒。
+- 載入中當掉或卡死：收掉遊戲、留在大圖，提示可以再開一次。
+- Steam 對話框、家長 PIN、各平台啟動器出現時**不蓋**，讓你看得到、按得到。
+
 ### 紙雕與水墨
 
-兩套風格從開機動畫到每一頁都不同：預設紙雕，設定裡可以換成水墨。大圖、前端、聲音、按鍵圖示一起跟著換。
+兩套風格從開機動畫到每一頁都不同：預設紙雕，設定裡可以換成水墨。**大圖、前端、聲音、按鍵圖示整套一起換。**
 
-- 首頁桌布可以用 Wallpaper Engine 的作品，也可以放自己的影片。
+- **Wallpaper Engine**：你訂閱的桌布直接透在介面後面，不是另開一個視窗。要自己安裝 Wallpaper Engine，它是 Steam 上的付費軟體。
+- 首頁桌布也可以放自己的影片。
 - 覺得動畫太多，設定裡可以減少動態。
 
 > 舊的 12 種主題這一版先收起來，你原本的選擇會留著。
@@ -317,6 +381,15 @@ AURORA 把 Windows 掌機（和一般 PC）上「玩遊戲前要自己動手的�
   - 寶可夢、Bayonetta 3、魔物獵人等移植版的開法與關閉都修好了（v2.1.21）。
 - **從前端直接開 Steam 遊戲**：開機時 Steam 還沒登入好，就等好再送。
 - **加到 Steam**：AURORA 自己和非 Steam 遊戲都能加到 Steam，讓 SC2 套用鍵位。
+
+### Recomp 橋接
+
+Recomp 是把主機遊戲重新編譯成 PC 原生程式的專案。AURORA 不只把它列出來，而是**接進同一套流程**：
+
+- 在同一個遊戲庫與前端裡開，用同一套手把操作。
+- 和其他遊戲一樣能用 AURORA RESUME、修改器與存檔備份；實際支援依遊戲而定。
+- 遊戲檔用你自己擁有的，電腦裡已經有的會先找來用，不用每個專案重新指定。AURORA 不提供、也不協助取得遊戲檔。
+- **目前的範圍**：實測 27 個專案，5 個能從頭一鍵裝到能玩，只有這些會出現安裝鈕；其他專案要照它自己的步驟安裝，AURORA 會認出裝好的那份。
 
 ### 一鍵修改器
 
@@ -376,14 +449,14 @@ AURORA 把 Windows 掌機（和一般 PC）上「玩遊戲前要自己動手的�
 
 ### 安全防護
 
-- **反作弊遊戲不碰**：EasyAntiCheat／BattlEye 遊戲不提供一鍵強化與修改器，不凍結、不開 Magpie，絕不繞過反作弊。
+- **認得出的反作弊遊戲不碰**：EasyAntiCheat／BattlEye 遊戲不提供一鍵強化與修改器，不凍結、不開 Magpie，絕不繞過反作弊。
 - **決勝時刻、戰地風雲 6 一律不碰**：不凍結、不開修改器、不裝 OptiScaler、不開 Magpie。
 - **有封號風險的遊戲先同意免責**：例如 Battle.net 的線上遊戲。
 - **暫不相容名單**：已知裝了會出問題的遊戲（例如 D2R），不給套用並說明原因。
 - **硬體寫入有守門**：
   - TDP 寫入讀回確認，超過上限拒絕。
   - 硬體通道卡住就停用，風扇交回原廠自動。
-  - 通過 24 項故障演練。
+  - 通過 24 項故障演練。演練用模擬的硬體做，不是拿真機試壞。
 - **提權小幫手只接受 AURORA 簽章的新版**，不做「跳過提權」的後門開關。
 - **下載都核對雜湊**：執行時才下載的元件（Ludusavi、Magpie、Luma、PresentMon…）都核對 sha256。
 - **所有改動都可還原**，對外請求不帶個人資料。
@@ -409,6 +482,9 @@ AURORA 把 Windows 掌機（和一般 PC）上「玩遊戲前要自己動手的�
 
 ## 常見問題
 
+**AURORA 和啟動器差在哪？**
+啟動器負責把遊戲打開。AURORA 也能開遊戲，但重點在強化：升頻補幀、凍結切換、修改器、存檔備份、功耗控制，還有把 Recomp 接進同一套流程。
+
 **AURORA 是免費的嗎？**
 是。AURORA 是個人製作的免費工具，從 [Releases](https://github.com/copy1857/AURORA/releases/latest) 下載。
 
@@ -422,7 +498,7 @@ AURORA 把 Windows 掌機（和一般 PC）上「玩遊戲前要自己動手的�
 概念相同：開別款遊戲時，目前這款凍結在原地，切回時回到原本的畫面；從前端關機會改成休眠，開機後遊戲還在。
 
 **會不會被反作弊封鎖？**
-有反作弊的線上遊戲（EAC、BattlEye、核心層反作弊等）不提供一鍵強化、修改器與凍結，AURORA 也不繞過反作弊。
+認得出反作弊的遊戲（EAC、BattlEye、決勝時刻、戰地風雲 6 等）不提供一鍵強化、修改器與凍結，AURORA 也不繞過反作弊。但辨認不保證完整，線上競技遊戲請不要開強化，帳號風險由使用者自己承擔。
 
 **需要另外裝原廠控制軟體嗎？**
 在實測的機器上不用：前端面板就能調 TDP、風扇、亮度、解析度與更新率，AURORA 開機就在背景待命。其他掌機的 TDP／風扇還沒開放，先照舊用原廠軟體。
