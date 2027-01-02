@@ -150,12 +150,12 @@ AURORA 是**遊戲強化中心**，啟動遊戲只是其中一步。它把 Windo
 
 <p align="center">
 <img src="images/panel-games.png" width="19%" alt="前端面板：遊戲頁與 AURORA RESUME">
-<img src="images/panel-options.png" width="19%" alt="前端面板：遊戲選項與一鍵強化">
+<img src="images/panel-options.png" width="19%" alt="前端面板：細項設定與一鍵強化">
 <img src="images/panel-trainer.png" width="19%" alt="前端面板：修改器">
 <img src="images/panel-perf.png" width="19%" alt="前端面板：效能（TDP）">
 <img src="images/panel-settings.png" width="19%" alt="前端面板：快速設定">
 </p>
-<p align="center"><sub>前端面板（由左到右）：遊戲頁與 AURORA RESUME、遊戲選項與一鍵強化、修改器、效能、快速設定。<br>截圖用示範資料產生（遊戲名稱、凍結時間、TDP、電量都是示意）；封面為各遊戲商店圖，著作權屬原權利人。</sub></p>
+<p align="center"><sub>前端面板（由左到右）：遊戲頁與 AURORA RESUME、細項設定與一鍵強化、修改器、效能、快速設定。<br>v2.1.30 的畫面，使用示範資料（遊戲、溫度、功耗、電量都是示意）；封面為各遊戲商店圖，著作權屬原權利人。</sub></p>
 
 ---
 
@@ -198,7 +198,7 @@ AURORA 是**遊戲強化中心**，啟動遊戲只是其中一步。它把 Windo
 
 ### 一鍵強化：FSR 4.1.1、補幀、DLSS5、Magpie
 
-<img align="right" width="260" src="images/panel-options.png" alt="遊戲選項：一鍵強化">
+<img align="right" width="260" src="images/panel-options.png" alt="細項設定：一鍵強化">
 
 **一鍵安裝、套用更新、還原**
 - 在遊戲頁選好方案後，按「一鍵安裝」。修改方案、倍率或比例後，按「套用更新」，AURORA 只補上這次需要的檔案，不更換使用中元件的版本。
@@ -519,7 +519,7 @@ Recomp 是把主機遊戲重新編譯成 PC 原生程式的專案。AURORA 不�
 
 ### 一鍵修改器
 
-<img align="right" width="260" src="images/panel-trainer.png" alt="修改器頁">
+<img align="right" width="260" src="images/panel-trainer.png" alt="細項設定：修改器">
 
 **只限單機使用。** 有反作弊的遊戲不提供修改器；有線上功能的遊戲，要先同意只在單機模式使用。
 
